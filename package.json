@@ -1,0 +1,29 @@
+{
+  "name": "@ajayyadavmit/sunny-steps-snake-ladders",
+  "version": "1.0.0",
+  "description": "A classroom-friendly Snake and Ladders browser game.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ajayyadavmit/snake_ladder_game.git"
+  },
+  "homepage": "https://github.com/ajayyadavmit/snake_ladder_game#readme",
+  "bugs": {
+    "url": "https://github.com/ajayyadavmit/snake_ladder_game/issues"
+  },
+  "type": "module",
+  "files": [
+    "index.html",
+    "src/main.js",
+    "src/style.css",
+    "src/domain/game.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test src/domain/game.test.js"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

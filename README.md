@@ -12,6 +12,7 @@ The game uses plain HTML, CSS, and JavaScript.
   - [Automatic deployment from `main` / `/(root)`](#automatic-deployment-from-main--root)
   - [Automatic deployment with GitHub Actions](#automatic-deployment-with-github-actions)
   - [Frequently asked deployment questions](#frequently-asked-deployment-questions)
+- [Install from GitHub Packages](#install-from-github-packages)
 - [Move rules](#move-rules)
 - [Project files](#project-files)
 
@@ -94,6 +95,42 @@ Find the site URL in **Settings → Pages**. For the Actions method, open **Acti
 
 </details>
 
+## Install from GitHub Packages
+
+> [!NOTE]
+> This npm package distributes the game's static website files. It is not a JavaScript library to import into another program. No npm dependencies or build step are needed to play the game.
+
+The package is published to GitHub Packages as [`@ajayyadavmit/sunny-steps-snake-ladders`](https://github.com/ajayyadavmit/snake_ladder_game/pkgs/npm/sunny-steps-snake-ladders). To install it, configure npm to use GitHub's registry for this scope and authenticate with a GitHub personal access token (classic) that has `read:packages` permission:
+
+```sh
+npm config set @ajayyadavmit:registry https://npm.pkg.github.com
+npm login --scope=@ajayyadavmit --auth-type=legacy --registry=https://npm.pkg.github.com
+npm install @ajayyadavmit/sunny-steps-snake-ladders
+```
+
+When prompted, use your GitHub username and the token as the password. Keep the token private; do not commit it to the repository.
+
+The installed package contains `index.html` and the `src` assets. Copy those files into the public root of a static web server to host the game. For example:
+
+```sh
+cp -R node_modules/@ajayyadavmit/sunny-steps-snake-ladders/index.html \
+  node_modules/@ajayyadavmit/sunny-steps-snake-ladders/src ./public/
+```
+
+### Publishing a new package version
+
+The [package publishing workflow](.github/workflows/publish-package.yml) runs tests and publishes to GitHub Packages when a version tag is pushed. Update the version in `package.json`, create a matching tag, and push it:
+
+```sh
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The tag must match the package version (for example, version `1.0.0` uses tag `v1.0.0`). GitHub Actions uses its repository-provided `GITHUB_TOKEN`; no personal token needs to be added as a secret for publishing.
+
+> [!IMPORTANT]
+> The first published package may be private by default. To allow others to install it, open the package's **Package settings** on GitHub and change its visibility to **Public**. Consumers still need to authenticate to GitHub Packages to install it.
+
 ## Game: Move rules
 
 - Both players start before square 1. Your dice roll moves you that many squares.
@@ -108,3 +145,5 @@ Find the site URL in **Settings → Pages**. For the Actions method, open **Acti
 - `src/style.css` — layout, colors, responsive design, animation, and adjustable text sizes.
 - `src/domain/game.js` — board, difficulty layouts, and game rules.
 - `.github/workflows/deploy.yml` — optional GitHub Actions deployment workflow.
+- `.github/workflows/publish-package.yml` — publishes tagged versions to GitHub Packages.
+- `package.json` — npm package metadata and test command.
