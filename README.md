@@ -24,6 +24,13 @@ Before you play, the board draws a ladder or snake path between each special squ
 
 Use **A−** and **A+** at the top to change text size. Your text size, nickname, colors, selected level, and five most recent wins are saved in this browser only. They are not sent to a server and do not sync between devices. Clearing this browser's site data will erase them.
 
+## Game: Move rules
+
+- Both players start before square 1. Your dice roll moves you that many squares.
+- If you land exactly on a ladder or snake start, follow that jump once. The map under the board shows every start, destination, and distance moved.
+- Reach square 100 with an exact roll to win. A roll that would pass 100 leaves you where you are.
+- Scores use `max(100, 1000 - 10 × turns)`. In computer mode, only your turns count; in two-player mode, turns from both players count.
+
 ## Publish on GitHub Pages
 
 > [!IMPORTANT]
@@ -131,12 +138,11 @@ The tag must match the package version (for example, version `1.0.0` uses tag `v
 > [!IMPORTANT]
 > The first published package may be private by default. To allow others to install it, open the package's **Package settings** on GitHub and change its visibility to **Public**. Consumers still need to authenticate to GitHub Packages to install it.
 
-## Game: Move rules
+# Git Tag v/s Git Release 
+- A Git tag points to a specific commit. Pushing a tag is what triggers this project’s package-publishing workflow.
+- A GitHub Release is an optional page on GitHub associated with a tag; creating one is not required by the workflow.
+- The package version is in package.json. Here, the workflow requires it to match the tag: version 1.0.0 → tag v1.0.0.
 
-- Both players start before square 1. Your dice roll moves you that many squares.
-- If you land exactly on a ladder or snake start, follow that jump once. The map under the board shows every start, destination, and distance moved.
-- Reach square 100 with an exact roll to win. A roll that would pass 100 leaves you where you are.
-- Scores use `max(100, 1000 - 10 × turns)`. In computer mode, only your turns count; in two-player mode, turns from both players count.
 
 ## Project files
 
